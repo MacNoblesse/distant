@@ -4,10 +4,19 @@ def ajouter_notes(note):
 
 def moyenne_notes():
     cpt = 0
-    with open ("pronotes", "r") as fichier:
+    with open ("pronotes.txt", "r") as fichier:
         listeNotes = fichier.read().splitlines() 
         somme = sum(listeNotes)
         for note in listeNotes:
             cpt = cpt + 1
         moyenne = somme / cpt
     return moyenne
+
+def meilleure_note():
+    with open ("pronotes.txt", "r") as fichier:
+        listeNotes = fichier.read().splitlines()
+        bestNote = listeNotes[1]
+        for note in listeNotes:
+            if note > bestNote:
+                bestNote = note
+    return bestNote
