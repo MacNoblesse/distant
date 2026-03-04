@@ -1,6 +1,6 @@
 def ajouter_notes(note):
     with open ("pronotes.txt", "a") as fichier:
-        fichier.write(str(note))
+        fichier.write(str(note) + "\n")
 
 def lire_note():
     with open ("pronotes.txt", "r") as fichier:
@@ -23,7 +23,7 @@ def meilleure_note():
     lire_note()
     with open ("pronotes.txt", "r") as fichier:
         listeNotes = fichier.read().splitlines()
-        bestNote = listeNotes[1]
+        bestNote = listeNotes[0]
         for note in listeNotes:
             if note > bestNote:
                 bestNote = note
@@ -33,7 +33,7 @@ def pire_note():
     lire_note()
     with open ("pronotes.txt", "r") as fichier:
         listeNotes = fichier.read().splitlines()
-        worstNote = listeNotes[1]
+        worstNote = listeNotes[0]
         for note in listeNotes:
             if note < worstNote:
                 worstNote = note
@@ -41,6 +41,8 @@ def pire_note():
 
 ajouter_notes(15)
 ajouter_notes(12)
-moyenne_notes()
-pire_note()
-meilleure_note()
+ajouter_notes(14)
+ajouter_notes(5)
+print(f" La moyenne est de : {moyenne_notes()}")
+print(f"La pire note est : {pire_note()}")
+print(f"la meilleure note est : {meilleure_note()}")
