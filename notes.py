@@ -4,8 +4,9 @@ def enregistrer_note(note):
 
 def lire_notes():
     with open("notes.txt", "r") as fichier:
-        return fichier.readlines()
+        contenu = fichier.read().splitlines()
+        print(contenu)
     
-enregistrer_note(15)
-enregistrer_note(18)
+enregistrer_note(10)
+enregistrer_note(13)
 print (lire_notes())
