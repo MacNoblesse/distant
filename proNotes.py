@@ -10,12 +10,13 @@ def lire_note():
 def moyenne_notes():
     lire_note()
     cpt = 0
+    notesEntier = []
     with open ("pronotes.txt", "r") as fichier:
         listeNotes = fichier.read().splitlines() 
-        somme = sum(listeNotes)
         for note in listeNotes:
-            cpt = cpt + 1
-        moyenne = somme / cpt
+            notesEntier.append(int(note))
+        somme = sum(notesEntier)
+        moyenne = somme / len(notesEntier)
     return moyenne
 
 def meilleure_note():
@@ -37,3 +38,9 @@ def pire_note():
             if note < worstNote:
                 worstNote = note
     return worstNote
+
+ajouter_notes(15)
+ajouter_notes(12)
+moyenne_notes()
+pire_note()
+meilleure_note()
