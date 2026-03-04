@@ -20,3 +20,12 @@ def meilleure_note():
             if note > bestNote:
                 bestNote = note
     return bestNote
+
+def pire_note():
+    with open ("pronotes.txt", "r") as fichier:
+        listeNotes = fichier.read().splitlines()
+        worstNote = listeNotes[1]
+        for note in listeNotes:
+            if note < worstNote:
+                worstNote = note
+    return worstNote
