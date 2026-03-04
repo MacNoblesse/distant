@@ -1,6 +1,6 @@
 def enregistrer_note(note):
     with open("notes.txt", "a") as fichier:
-        fichier.write(note + "\n")
+        fichier.write(str(note) + "\n")
 
 def lire_notes():
     with open("notes.txt", "r") as fichier:
