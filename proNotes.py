@@ -45,13 +45,7 @@ def pire_note():
                 worstNote = note
     return worstNote
 
-ajouter_notes(15)
-ajouter_notes(12)
-ajouter_notes(14)
-ajouter_notes(5)
-ajouter_notes(1)
-ajouter_notes(20)
-ajouter_notes(10)
+ajouter_notes(11)
 print(f" La moyenne est de : {moyenne_notes()}")
 print(f"La pire note est : {pire_note()}")
 print(f"la meilleure note est : {meilleure_note()}")
